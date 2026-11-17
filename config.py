@@ -5,10 +5,10 @@ from dataclasses import dataclass
 @dataclass
 class Config:
     battery_capacity_kwh: float
-    target_soc: int
-    min_start_soc: int
-    max_start_soc: int
-    soc_step: int
+    target_battery_percent: int
+    min_start_battery_percent: int
+    max_start_battery_percent: int
+    battery_percent_step: int
     episode_hours: int
     charge_powers_kw: tuple[int, ...]
     electricity_prices: tuple[float, ...]
@@ -25,10 +25,10 @@ TABLES_DIR: Path = RESULTS_DIR / "tables"
 
 CONFIG = Config(
     battery_capacity_kwh=60.0,
-    target_soc=80,
-    min_start_soc=20,
-    max_start_soc=70,
-    soc_step=5,
+    target_battery_percent=80,
+    min_start_battery_percent=20,
+    max_start_battery_percent=70,
+    battery_percent_step=5,
     episode_hours=12,
     charge_powers_kw=(0, 3, 6),
     electricity_prices=(0.60, 1.40, 2.80),

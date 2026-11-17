@@ -22,4 +22,13 @@ class QLearningAgent:
     def update(
         self, state: State, action: int, reward: float, next_state: State, done: bool
     ) -> None:
-        pass
+        q_values = self.get_q_values(state)
+        old_value: float = q_values[action]
+
+        if done:
+            target = reward
+        else:
+            next_q_values = self.get_q_values(next_state)
+            target = reward + self.gamma * max(next_q_values)
+
+        q_values[action] = old_value + self.alpha * (target - old_value)
