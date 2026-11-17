@@ -1,11 +1,11 @@
 import random
+
 from config import Config
 
 State = tuple[float, int, int]
 
 
 class EVChargingEnvironment:
-
     def __init__(self, config: Config, seed: int) -> None:
         self.config = config
         self.rng = random.Random(seed)

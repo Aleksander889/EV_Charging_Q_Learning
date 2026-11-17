@@ -1,18 +1,19 @@
 import random
+
 from config import CONFIG
-from environment import EVChargingEnvironment
-from q_learning import QLearningAgent
+from ev_charging.agent import QLearningAgent
+from ev_charging.environment import EVChargingEnvironment
 
 
 def main() -> None:
-    agent = QLearningAgent(CONFIG, CONFIG["seed"])
-    print("Q-verdier:", agent.get_q_values(state))
-    print("Q-tabell:", agent.q_table)
     env = EVChargingEnvironment(CONFIG, CONFIG["seed"])
+    agent = QLearningAgent(CONFIG, CONFIG["seed"])
     state = env.reset()
     total_reward = 0.0
 
     print("Starttilstand: ", state)
+    print("Q-verdier:", agent.get_q_values(state))
+    print("Q-tabell:", agent.q_table)
 
     rng = random.Random(CONFIG["seed"])
 

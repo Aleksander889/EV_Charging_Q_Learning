@@ -1,7 +1,7 @@
 import random
 
 from config import Config
-from environment import State
+from ev_charging.environment import State
 
 
 class QLearningAgent:
