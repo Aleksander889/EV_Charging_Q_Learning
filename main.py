@@ -6,8 +6,8 @@ from ev_charging.environment import EVChargingEnvironment
 
 
 def main() -> None:
-    env = EVChargingEnvironment(CONFIG, CONFIG["seed"])
-    agent = QLearningAgent(CONFIG, CONFIG["seed"])
+    env = EVChargingEnvironment(CONFIG, CONFIG.seed)
+    agent = QLearningAgent(CONFIG, CONFIG.seed)
     state = env.reset()
     total_reward = 0.0
 
@@ -15,12 +15,12 @@ def main() -> None:
     print("Q-verdier:", agent.get_q_values(state))
     print("Q-tabell:", agent.q_table)
 
-    rng = random.Random(CONFIG["seed"])
+    rng = random.Random(CONFIG.seed)
 
-    for hour in range(CONFIG["episode_hours"]):
-        action = rng.randrange(len(CONFIG["charge_powers_kw"]))
-        charge_power = CONFIG["charge_powers_kw"][action]
-        electricity_price = CONFIG["electricity_prices"][state[2]]
+    for hour in range(CONFIG.episode_hours):
+        action = rng.randrange(len(CONFIG.charge_powers_kw))
+        charge_power = CONFIG.charge_powers_kw[action]
+        electricity_price = CONFIG.electricity_prices[state[2]]
         next_state, reward, done = env.step(action)
         total_reward += reward
 
