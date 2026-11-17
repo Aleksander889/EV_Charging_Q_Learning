@@ -1,0 +1,17 @@
+# Virtuelt miljø
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Miljøfiler / hemmeligheter
+.env
+
+# VS Code
+.vscode/
+
+# OS-filer
+.DS_Store
+Thumbs.db
