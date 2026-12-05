@@ -14,8 +14,12 @@ class Config:
     electricity_prices: tuple[float, ...]
     shortfall_penalty: float
     seed: int
+    num_actions: int
     alpha: float
     gamma: float
+    epsilon_start: float
+    epsilon_min: float
+    epsilon_decay: float
 
 
 BASE_DIR: Path = Path(__file__).resolve().parent
@@ -34,6 +38,10 @@ CONFIG = Config(
     electricity_prices=(0.60, 1.40, 2.80),
     shortfall_penalty=10.0,
     seed=5,
+    num_actions=3,
     alpha=0.2,
     gamma=0.95,
+    epsilon_start=1.0,
+    epsilon_min=0.05,
+    epsilon_decay=0.9997,
 )

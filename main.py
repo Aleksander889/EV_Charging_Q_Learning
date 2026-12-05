@@ -1,45 +1,38 @@
-import random
-
 from config import CONFIG
 from ev_charging.agent import QLearningAgent
-from ev_charging.environment import EVChargingEnvironment
+from ev_charging.environment import EVChargingEnvironment, State
 
 
 def main() -> None:
-    env = EVChargingEnvironment(CONFIG, CONFIG.seed)
-    agent = QLearningAgent(CONFIG, CONFIG.seed)
-    state = env.reset()
+    env = EVChargingEnvironment()
+    agent = QLearningAgent(config=CONFIG)
     total_reward = 0.0
 
-    print("Starttilstand: ", state)
-    print("Q-verdier:", agent.get_q_values(state))
-    print("Q-tabell:", agent.q_table)
+    for _ in range(70000):
+        current_state: State = env.reset()
+        for _ in range(CONFIG.episode_hours):
+            action = agent.choose_action(current_state)
+            next_state, reward, done = env.step(
+                current_state=current_state,
+                action=action,
+            )
 
-    rng = random.Random(CONFIG.seed)
+            agent.calculate_q_value(
+                current_state=current_state,
+                action=action,
+                next_state=next_state,
+                done=done,
+                reward=reward,
+            )
 
-    for hour in range(CONFIG.episode_hours):
-        action = rng.randrange(len(CONFIG.charge_powers_kw))
-        charge_power = CONFIG.charge_powers_kw[action]
-        electricity_price = CONFIG.electricity_prices[state.price_level]
-        next_state, reward, done = env.step(action)
-        total_reward += reward
+            total_reward += reward
+            current_state = next_state
+            if done:
+                break
 
-        print(
-            f"Time {hour + 1}: "
-            f"Action = {action}, "
-            f"Power = {charge_power}kW, "
-            f"Price = {electricity_price:.2f}kr/kWh, "
-            f"battery = {next_state.battery_percent:.1f}% "
-            f"Reward = {reward:.2f}, "
-            f"Done = {done}"
-        )
+    for state, rewards in sorted(agent.q_table.items()):
 
-        state = next_state
-
-        if done:
-            break
-
-    print("Total reward:", round(total_reward, 2))
+        print(f"State: {state} -> Rewards: {rewards}")
 
 
 if __name__ == "__main__":
