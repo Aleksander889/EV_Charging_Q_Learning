@@ -1,10 +1,10 @@
 import random
-from config import Config
+from config import Config, CONFIG
 from ev_charging.environment import State
 
 
 class QLearningAgent:
-    def __init__(self, config: Config) -> None:
+    def __init__(self, config: Config = CONFIG) -> None:
         self.config = config
         self.rng = random.Random(self.config.seed)
         self.alpha = self.config.alpha
