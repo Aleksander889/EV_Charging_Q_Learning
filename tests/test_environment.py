@@ -151,11 +151,51 @@ def test_reward_calculation_not_done(
     assert reward == pytest.approx(expected=expected_reward)
 
 
-# def _calculate_reward(self, charged_kwh: float, new_state: State, done: bool) -> float:
-#     charging_cost = charged_kwh * self.config.electricity_prices[self.state.price_level]
-#     reward = -charging_cost
+@pytest.mark.parametrize("action", [-1, 3])
+def test_invalid_action(
+    env: EVChargingEnvironment,
+    action: int,
+) -> None:
+    with pytest.raises(ValueError):
+        env.step(action=action)
 
-#     if done:
-#         reward += self._calculate_terminal_reward(new_state.battery_percent)
 
-#     return reward
+def test_zero_hours(env: EVChargingEnvironment) -> None:
+    env.state = replace(env.state, hours_left=0)
+    with pytest.raises(RuntimeError):
+        env.step(action=1)
+
+
+@pytest.mark.parametrize(
+    argnames=("hours_left", "expected_done", "expected_reward"),
+    argvalues=[
+        (2, False, -16.8),
+        (1, True, 83.2),
+    ],
+    ids=("intermediate_step", "terminal_step"),
+)
+def test_step(
+    env: EVChargingEnvironment,
+    hours_left: int,
+    expected_done: bool,
+    expected_reward: float,
+) -> None:
+    env.config = replace(
+        env.config,
+        target_battery_percent=60,
+    )
+
+    env.state = replace(
+        env.state,
+        hours_left=hours_left,
+        battery_percent=50.0,
+        price_level=2,
+    )
+
+    new_state, reward, done = env.step(action=2)
+
+    assert new_state.battery_percent == pytest.approx(60.0)
+    assert new_state.hours_left == hours_left - 1
+    assert reward == pytest.approx(expected=expected_reward)
+    assert done is expected_done
+    assert env.state == new_state
