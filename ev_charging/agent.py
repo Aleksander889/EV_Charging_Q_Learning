@@ -1,5 +1,6 @@
 import random
-from config import Config, CONFIG
+
+from config import CONFIG, Config
 from ev_charging.environment import State
 
 

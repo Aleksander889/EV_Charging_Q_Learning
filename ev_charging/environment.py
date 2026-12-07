@@ -1,6 +1,7 @@
 import random
 from dataclasses import dataclass
-from config import Config, CONFIG
+
+from config import CONFIG, Config
 
 
 @dataclass(frozen=True, order=True)
@@ -38,11 +39,16 @@ class EVChargingEnvironment:
     def _calculate_charged_kwh(self, action: int) -> float:
         """calculates the actual amount charged, capped by the remaining battery capacity"""
         charge_power_kw = self.config.charge_powers_kw[action]
-        available_kwh = ((100 - self.state.battery_percent) / 100) * self.config.battery_capacity_kwh
+        available_kwh = (
+            (100 - self.state.battery_percent) / 100
+        ) * self.config.battery_capacity_kwh
         return min(charge_power_kw, available_kwh)
 
     def _calculate_next_state(self, charged_kwh: float) -> State:
-        new_battery_percent = self.state.battery_percent + (charged_kwh / self.config.battery_capacity_kwh) * 100
+        new_battery_percent = (
+            self.state.battery_percent
+            + (charged_kwh / self.config.battery_capacity_kwh) * 100
+        )
         return State(
             hours_left=self.state.hours_left - 1,
             battery_percent=new_battery_percent,
@@ -50,14 +56,24 @@ class EVChargingEnvironment:
         )
 
     def _calculate_terminal_reward(self, final_battery_percent: float) -> float:
-        missing_percent = max(0.0, self.config.target_battery_percent - final_battery_percent)
+        missing_percent = max(
+            0.0, self.config.target_battery_percent - final_battery_percent
+        )
         missing_kwh = (missing_percent / 100) * self.config.battery_capacity_kwh
         penalty = missing_kwh * self.config.shortfall_penalty
-        bonus = 100.0 if final_battery_percent >= self.config.target_battery_percent else 0.0
+        bonus = (
+            100.0
+            if final_battery_percent >= self.config.target_battery_percent
+            else 0.0
+        )
         return bonus - penalty
 
-    def _calculate_reward(self, charged_kwh: float, new_state: State, done: bool) -> float:
-        charging_cost = charged_kwh * self.config.electricity_prices[self.state.price_level]
+    def _calculate_reward(
+        self, charged_kwh: float, new_state: State, done: bool
+    ) -> float:
+        charging_cost = (
+            charged_kwh * self.config.electricity_prices[self.state.price_level]
+        )
         reward = -charging_cost
 
         if done:

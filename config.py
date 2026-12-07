@@ -1,5 +1,5 @@
-from pathlib import Path
 from dataclasses import dataclass
+from pathlib import Path
 
 
 @dataclass
@@ -37,10 +37,10 @@ CONFIG = Config(
     charge_powers_kw=(0, 3, 6),
     electricity_prices=(0.60, 1.40, 2.80),
     shortfall_penalty=10.0,
-    seed=5,
+    seed=1,
     num_actions=3,
-    alpha=0.2,
-    gamma=0.95,
+    alpha=0.35,
+    gamma=0.35,
     epsilon_start=1.0,
     epsilon_min=0.05,
     epsilon_decay=0.9997,

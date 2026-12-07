@@ -1,5 +1,7 @@
-import pytest
 from dataclasses import replace
+
+import pytest
+
 from ev_charging.agent import QLearningAgent
 from ev_charging.environment import State
 
