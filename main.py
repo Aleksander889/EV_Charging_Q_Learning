@@ -7,6 +7,7 @@ import pandas
 from config import CONFIG, TABLES_DIR, Config
 from ev_charging.agent import QLearningAgent
 from ev_charging.environment import EVChargingEnvironment, State
+from plotting import plot_results
 
 TRAINING_SEEDS = (5, 10, 15, 20, 25)
 NUM_EPISODES = 100_000
@@ -166,7 +167,7 @@ def main() -> None:
                 variant=variant,
             )
             print(f"Results saved to {run_dir}", flush=True)
-
+            plot_results(experiment_dir)
 
 if __name__ == "__main__":
     main()
